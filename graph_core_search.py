@@ -4,7 +4,9 @@ Graph cores (supports of size <= 2: edges and loops) on r vertices, every vertex
 ell (a loop counted once), nu <= 2.  The padded family K_G (+) b, b = ell+2-r, has
 cov = ell^b h_{r-2} + ell^(b-1) h_{r-1} + ell^(b-2) h_r  (Theorem 4.2), where h_s counts minimal
 edge covers with r-s star components.  A core with a loop at every vertex has h_r = 1 * prod(loops)
-and is admitted only when b >= 2.  Exhaustive over multiplicity vectors.
+and is included in the padding-formula search only when b >= 2.
+The search is exhaustive over padding-eligible multiplicity vectors, not over all
+admissible families.
 Reproduces Theorem 4.5 and Remark 4.6:  4 3 -> 13,  5 4 -> 122,  5 5 -> 1451,
   6 6 -> 21840,  6 7 -> 383131.
 """
@@ -12,6 +14,8 @@ import sys, time
 from itertools import combinations
 
 def run(r, ell):
+    if r < 2 or ell < 1 or ell + 2 - r < 1:
+        raise ValueError("Require r >= 2, ell >= 1 and at least one isolated block")
     b = ell + 2 - r
     E = list(combinations(range(r), 2))
     nE = len(E)
@@ -66,7 +70,6 @@ def run(r, ell):
                 t += p
             return t
         f, w = wsum(covers[2]), wsum(covers[1])
-        if f == 0 and w == 0: return
         val = ell ** b * f + ell ** (b - 1) * w + (ell ** (b - 2) * hr if hr else 0)
         if best[0] is None or val < best[0]:
             best[0] = val
@@ -87,5 +90,5 @@ if __name__ == "__main__":
     r, ell = int(sys.argv[1]), int(sys.argv[2])
     t0 = time.time()
     (v, fam), n = run(r, ell)
-    print(f"graph cores r={r} ell={ell}: best cov {v} over {n} admissible cores ({time.time()-t0:.0f}s)")
+    print(f"graph cores r={r} ell={ell}: best cov {v} over {n} padding-eligible cores ({time.time()-t0:.0f}s)")
     print("   edges:", fam[0] if fam else None, " loops:", fam[1] if fam else None)

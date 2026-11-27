@@ -15,22 +15,24 @@ L=core+B
 assert all(len(x)==ell for x in L) and len(L)==ell+2
 cs={frozenset(t) for t in product(*L)}
 H=[]
-for T in sorted(cs,key=len):
-    if not any(M<=T for M in H): H.append(T)
+for T in cs:
+    if all(any(T.intersection(row) == {c} for row in L) for c in T):
+        H.append(T)
 h={}
 for T in H: h[len(T)]=h.get(len(T),0)+1
+assert min(map(len,H)) == 5 and h == {5:1125, 6:1625, 7:25}
 print("tau =",min(map(len,H)),"; h =",dict(sorted(h.items())))
 W=sum(Fraction(1,ell**len(T)) for T in H)
 print("weighted lower bound ceil(ell^ell W) =", math.ceil(ell**ell*W))
 # completion from the padding theorem: drop d=|T|-ell block representatives (blocks fixed in order)
-blockcols=set(B[0])|set(B[1])
 N=set()
 for T in H:
     d=len(T)-ell
     drop=[j for j in range(2)][:d]
     N.add(frozenset(c for c in T if not any(c in B[j] for j in drop)))
-N=list(N)
-assert all(len(x)==ell for x in N)
+assert len(N) == 1451 and all(len(x)==ell for x in N)
 print("|completion| =",len(N))
-ok=all(any(n<=set(t) for n in N) for t in product(*L))
+ok=all(any(frozenset(c) in N for c in combinations(set(t), ell))
+       for t in product(*L))
+assert ok
 print("non-colourable (all 5^7 colourings of M tested):",ok)

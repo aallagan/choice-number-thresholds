@@ -1,10 +1,11 @@
 """Supplementary material for "Beyond the First Two Choice-Number Thresholds of Complete
 Bipartite Graphs" (J. Allagan, B. Bobga Jr., K. Pereyra).
-Search all cores (tight or not), padded with b = ell+2-r >= 2 isolated blocks, using the
-general padding formula cov = ell^b h_{r-2} + ell^{b-1} h_{r-1} + ell^{b-2} h_r.
-(Originally: search 'tight cores': r lists of size ell (supports of size <=3), every minimal cover of [r]
-by positive supports has size r-2 or r-1, padded with b=ell+2-r>=1 isolated blocks.
-Then cov = ell^(b-1) * (ell*f + w).  Exhaustive over incidence vectors for given (r, ell)."""
+Enumerate cores on r >= 3 lists, with supports of size at most three.
+Padding uses b = ell+2-r >= 1 isolated blocks. If b=1, require h_r=0;
+if b>=2, all admissible cores qualify. The exact padding formula is
+cov = ell^b h_{r-2} + ell^(b-1) h_{r-1} + ell^(b-2) h_r.
+The reported minimum is restricted to this padding-eligible class, not t_2(ell).
+"""
 import sys, time
 from itertools import combinations
 
@@ -27,6 +28,8 @@ def setup(r):
     return S, covers
 
 def search(r, ell):
+    if r < 3 or ell < 1 or ell + 2 - r < 1:
+        raise ValueError("Require r >= 3, ell >= 1 and at least one isolated block")
     S, cov = setup(r)
     b = ell + 2 - r
     nS = len(S)
@@ -82,7 +85,7 @@ if __name__ == "__main__":
     r, ell = int(sys.argv[1]), int(sys.argv[2])
     t0 = time.time()
     (v, fam), n = search(r, ell)
-    print(f"r={r} ell={ell}: best cov {v}  ({n} admissible core vectors, {time.time()-t0:.0f}s)")
+    print(f"r={r} ell={ell}: best cov {v}  ({n} padding-eligible core vectors, {time.time()-t0:.0f}s)")
     print("  ", fam)
 
 # Reproduces Theorem 4.5 and Remark 4.6, e.g.  5 4 -> 122,  5 5 -> 1451,  5 6 -> 21972.

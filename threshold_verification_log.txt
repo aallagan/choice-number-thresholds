@@ -1,6 +1,45 @@
+Fresh verification on Python 3.13.5 and g++ 14.2.0 (local review, 2026-11-27).
+Build: g++ -O3 -std=c++17 threshold_incidence_enum.cpp -o enum
+python3 threshold_certificates.py ./enum 2 3
+raw=8013 orbits=145
 orbits 145 methods {'weighted': 111, 'forced': 33, 'incidence': 1} survivors 1
 (13, [((0, 1), 1), ((0, 2), 1), ((0, 3), 1), ((1, 2), 1), ((1, 3), 1), ((2, 3), 1)], [[0, 1, 2], [0, 3, 4], [1, 3, 5], [2, 4, 5], [6, 7, 8]], {3: 9, 4: 12, 5: 0})
+python3 independent_incidence_count.py 2 3
+k=2, ell=3: raw=8013 (independent Python count verified)
+python3 threshold_certificates.py ./enum 2 4
+raw=353391 orbits=958
 orbits 958 methods {'weighted': 815, 'forced': 140, 'integer dual': 1, 'incidence': 2} survivors 1
 (122, [((0, 1), 1), ((0, 2), 1), ((0, 3), 1), ((0, 4), 1), ((1, 2), 1), ((1, 3), 1), ((1, 4), 1), ((2, 3), 1), ((2, 4), 1)], [[0, 1, 2, 3], [0, 4, 5, 6], [1, 4, 7, 8], [2, 5, 7, 9], [3, 6, 8, 10], [11, 12, 13, 14]], {4: 108, 5: 56, 6: 0})
+python3 independent_incidence_count.py 2 4
+k=2, ell=4: raw=353391 (independent Python count verified)
+python3 threshold_certificates.py ./enum 3 3
+raw=1082375 orbits=2584
 orbits 2584 methods {'weighted': 2361, 'forced': 199, 'incidence': 15, 'integer dual': 9} survivors 1
 (11, [((0, 1, 2), 1), ((0, 3, 4), 1), ((1, 3, 5), 1), ((2, 4, 5), 1), ((0, 5), 1), ((1, 4), 1), ((2, 3), 1)], [[0, 1, 4], [0, 2, 5], [0, 3, 6], [1, 2, 6], [1, 3, 5], [2, 3, 4]], {3: 11, 4: 0, 5: 0, 6: 0})
+python3 independent_incidence_count.py 3 3
+k=3, ell=3: raw=1082375 (independent Python count verified)
+python3 looped_K5_check.py
+tau = 5 ; h = {5: 1125, 6: 1625, 7: 25}
+weighted lower bound ceil(ell^ell W) = 1451
+|completion| = 1451
+non-colourable (all 5^7 colourings of M tested): True
+python3 verify_analytic_tables.py
+ell=5: all finite comparisons passed; 0.46432, 0.46997, 0.48105
+ell=6: all finite comparisons passed; 0.45092, 0.46222, 0.46730
+ell=7: all finite comparisons passed; 0.44159, 0.45726, 0.45959
+ell=8: all finite comparisons passed; 0.43514, 0.45381, 0.45201
+ell=9: all finite comparisons passed; 0.43041, 0.45127, 0.44716
+ell>=10: all exponential comparisons certified by rational bounds
+r=5, ell=6: logged witness cov=21972, core profile={3: 60, 4: 245, 5: 32}
+r=6, ell=6: logged witness cov=21840, core profile={4: 440, 5: 976, 6: 144}
+r=5, ell=7: logged witness cov=388423, core profile={3: 125, 4: 257, 5: 3}
+r=6, ell=7: logged witness cov=383131, core profile={4: 1036, 5: 567}
+r=4, ell=6: logged witness cov=22464, core profile={2: 12, 3: 32}
+r=5, ell=6: logged witness cov=21972, core profile={3: 60, 4: 245, 5: 32}
+All six reported minimizing witnesses verified (not an exhaustive rerun).
+python3 core_search.py 4 6
+r=4 ell=6: best cov 22464  (36659 padding-eligible core vectors, 1s)
+   [((0, 1), 2), ((0, 2), 2), ((0, 3), 2), ((1, 2), 2), ((1, 3), 2), ((2, 3), 2)]
+python3 graph_core_search.py 4 3
+graph cores r=4 ell=3: best cov 13 over 158 padding-eligible cores (0s)
+   edges: [((0, 1), 1), ((0, 2), 1), ((0, 3), 1), ((1, 2), 1), ((1, 3), 1), ((2, 3), 1)]  loops: []

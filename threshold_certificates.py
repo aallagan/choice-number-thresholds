@@ -92,8 +92,14 @@ def main():
     exe,k,l=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); nclasses,target,profile=EXPECTED[k,l]
     generate='--generate' in sys.argv
     entries=json.loads(PATH.read_text()) if PATH.exists() else {}
-    data=subprocess.check_output([exe,str(k),str(l)],text=True).splitlines()
+    expected_raw={(2,3):8013,(2,4):353391,(3,3):1082375}[k,l]
+    run=subprocess.run([exe,str(k),str(l)],text=True,capture_output=True,check=True)
+    assert run.stderr.strip()==f'raw={expected_raw} orbits={nclasses}',run.stderr
+    print(run.stderr.strip())
+    data=run.stdout.splitlines()
     assert len(data)==nclasses and len(set(data))==nclasses
+    expected_len=len(supports(k,k+l))
+    assert all(len(s)==expected_len and all(c in '0123456789' and int(c)<=l for c in s) for s in data)
     survivors=[];methods={}
     for s in data:
         z=tuple(map(int,s));L=lists_of(k,l,z);H=minimal(L)
@@ -103,5 +109,11 @@ def main():
     print('orbits',len(data),'methods',methods,'survivors',len(survivors))
     for s in survivors:print(s)
     assert len(survivors)==1 and survivors[0][0]==target and survivors[0][-1]==profile
+    # Check the actual surviving support pattern, not just its size profile.
+    patterns={
+        (2,3):[(0,1),(0,2),(0,3),(1,2),(1,3),(2,3)],
+        (2,4):[(0,1),(0,2),(0,3),(0,4),(1,2),(1,3),(1,4),(2,3),(2,4)],
+        (3,3):[(0,1,2),(0,3,4),(1,3,5),(2,4,5),(0,5),(1,4),(2,3)]}
+    assert survivors[0][1]==[(S,1) for S in patterns[k,l]]
     if generate:PATH.write_text(json.dumps(entries,indent=2)+'\n')
 if __name__=='__main__':main()
