@@ -1,5 +1,7 @@
 # Choice-number thresholds of complete bipartite graphs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24640259.svg)](https://doi.org/10.5281/zenodo.24640259)
+
 Supplementary research software and exact integer certificates for **Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs**, by Julian Allagan, Benkam Bobga Jr., Kevin Pereyra, Fidele F. Ngwane, and Shanzhen Gao.
 
 For integers ℓ ≥ 1 and k ≥ 0, let t_k(ℓ) be the least n for which K_(ℓ+k,n) is not ℓ-choosable. This repository documents the finite threshold certificates and selected constructions. The article supplies the mathematical proofs underlying the enumeration and bounds.
