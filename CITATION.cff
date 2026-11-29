@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software or its certificates, please cite this release and the associated article."
+message: "If you use these materials, please cite the associated manuscript and the specific software release."
 title: "Supplementary software and certificates for choice-number thresholds of complete bipartite graphs"
 type: software
 repository-code: "https://github.com/aallagan/choice-number-thresholds"
@@ -16,3 +16,19 @@ keywords:
   - list coloring
   - choice number
   - exact certificates
+license: MIT
+preferred-citation:
+  type: article
+  title: "Beyond the First Two Choice-Number Thresholds of Complete Bipartite Graphs"
+  authors:
+    - family-names: Allagan
+      given-names: Julian
+    - family-names: Bobga
+      given-names: Benkam
+      name-suffix: Jr.
+    - family-names: Pereyra
+      given-names: Kevin
+    - family-names: Ngwane
+      given-names: Fidele F.
+    - family-names: Gao
+      given-names: Shanzhen

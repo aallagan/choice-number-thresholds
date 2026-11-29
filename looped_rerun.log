@@ -1,0 +1,4 @@
+tau = 5 ; h = {5: 1125, 6: 1625, 7: 25}
+weighted lower bound ceil(ell^ell W) = 1451
+|completion| = 1451
+non-colourable (all 5^7 colourings of M tested): True

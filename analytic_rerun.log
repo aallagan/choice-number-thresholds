@@ -1,0 +1,13 @@
+ell=5: all finite comparisons passed; 0.46432, 0.46997, 0.48105
+ell=6: all finite comparisons passed; 0.45092, 0.46222, 0.46730
+ell=7: all finite comparisons passed; 0.44159, 0.45726, 0.45959
+ell=8: all finite comparisons passed; 0.43514, 0.45381, 0.45201
+ell=9: all finite comparisons passed; 0.43041, 0.45127, 0.44716
+ell>=10: all exponential comparisons certified by rational bounds
+r=5, ell=6: logged witness cov=21972, core profile={3: 60, 4: 245, 5: 32}
+r=6, ell=6: logged witness cov=21840, core profile={4: 440, 5: 976, 6: 144}
+r=5, ell=7: logged witness cov=388423, core profile={3: 125, 4: 257, 5: 3}
+r=6, ell=7: logged witness cov=383131, core profile={4: 1036, 5: 567}
+r=4, ell=6: logged witness cov=22464, core profile={2: 12, 3: 32}
+r=5, ell=6: logged witness cov=21972, core profile={3: 60, 4: 245, 5: 32}
+All six reported minimizing witnesses verified (not an exhaustive rerun).

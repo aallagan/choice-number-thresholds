@@ -1,0 +1,11 @@
+Type C: 3209 block configurations; 6 require additional certificates.
+  ((0, 0, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0)), mu=0: h={5: 970, 6: 2290, 7: 405}; D=15; sum=7275; lower bound=1455
+  ((0, 1, 0), (1, 0, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0)), mu=0: h={5: 997, 6: 2128, 7: 432}; D=16; sum=7760; lower bound=1482
+  ((0, 1, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0)), mu=0: h={5: 1145, 6: 1388}; D=12; sum=3720; lower bound=1455
+  ((0, 1, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0), (2, 1, 0)), mu=0: h={5: 1357, 6: 432}; D=4; sum=432; lower bound=1465
+  ((1, 0, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0), (1, 2, 0)), mu=0: h={5: 1357, 6: 432}; D=4; sum=432; lower bound=1465
+  ((1, 1, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0), (1, 1, 0)), mu=0: h={5: 1320, 6: 405}; D=3; sum=405; lower bound=1455
+Type T: 3474 configurations; minimum scaled weight 5^7 W=37287; covering lower bound=1492.
+  witness (support-indexed multiplicities, leaf intersections): ((0, 2, 2, 2, 2, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0), (1, 1, 1))
+Type S: 277791 labelled core vectors; minimum 1451; unique labelled minimizer (all singleton and pair masses one).
+All structural types certified: t_2(5)=1451. The unique extremal family on M is the looped K5 core with two isolated lists.

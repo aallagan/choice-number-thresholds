@@ -1,0 +1,16 @@
+ell=2, k=1: exact profile {2: 3}
+ell=2, k=2: exact profile {2: 2}
+ell=3, k=2: exact profile {3: 12, 4: 3}
+ell=3, k=3: exact profile {3: 6, 4: 9}
+ell=4, k=2: exact profile {4: 110, 5: 32}
+ell=4, k=3: exact profile {4: 60, 5: 84, 6: 4}
+ell=4, k=4: exact profile {4: 24, 5: 144, 6: 16}
+ell=5, k=2: exact profile {5: 1320, 6: 405}
+  strengthened extension inequality: 1350 subsets checked
+  coordinate-line partition: (81, 27) (words, lines)
+ell=5, k=3: exact profile {5: 750, 6: 975, 7: 80}
+ell=5, k=4: exact profile {5: 360, 6: 1500, 7: 360, 8: 5}
+ell=6, k=3: exact profile {6: 11340, 7: 14058, 8: 1458}
+  strengthened extension inequality: 49860 subsets checked
+  coordinate-line partition: (781, 202) (words, lines)
+Partial-list adjunction: 15000 exact checks passed
